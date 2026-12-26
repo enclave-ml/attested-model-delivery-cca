@@ -33,12 +33,15 @@ CHAT_TEMPLATE = "<|im_start|>user\n{}<|im_end|>\n<|im_start|>assistant\n<think>\
 class Payload:
     """One connection to the payload."""
 
-    def __init__(self, port: int):
+    def __init__(self, port: int, helper: bool):
+        target = "tcp:5100" if helper else "vsock:100:5555"
         try:
             self.socket = socket.create_connection(("127.0.0.1", port), timeout=300)
         except OSError as error:
-            sys.exit(f"Cannot connect to port {port} ({error}). Run: adb forward tcp:{port} vsock:100:5555")
+            sys.exit(f"Cannot connect to port {port} ({error}). Run: adb forward tcp:{port} {target}")
         self.stream = self.socket.makefile("rb")
+        if helper:
+            self.ask("connect")
 
     def ask(self, request_type: str, on_text=None, **fields) -> dict:
         """Sends a request and returns its `ok` reply. `data` replies go to `on_text`."""
@@ -147,6 +150,7 @@ def chat(payload: Payload, prompt: str, max_tokens: int) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Talks to the payload in a running realm.")
     parser.add_argument("--port", type=int, default=15000, help="local port of adb forward (default 15000)")
+    parser.add_argument("--helper", action="store_true", help="go through the realm helper, as the app does")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("ready", help="check that the payload answers")
     save = commands.add_parser("attest", help="save evidence from the realm")
@@ -159,7 +163,7 @@ def main() -> None:
     ask.add_argument("--max-tokens", type=int, default=256)
     args = parser.parse_args()
 
-    payload = Payload(args.port)
+    payload = Payload(args.port, args.helper)
     if args.command == "ready":
         payload.ask("ready")
         print("The payload is ready")
