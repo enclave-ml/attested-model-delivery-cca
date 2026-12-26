@@ -1,0 +1,32 @@
+# Build outputs
+target/
+build/
+.gradle/
+.kotlin/
+.cxx/
+local.properties
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Secrets, models and generated data
+ca/out/
+models/
+model-package/
+.env
+*.pub
+*.key
+token.cbor
+
+# macOS
+.DS_Store
+
+*.cpio
+realm-*.txt
+guest-Image*
+*.key
+token.cbor
+ca/out/
+model-package/
+evidence.json

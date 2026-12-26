@@ -1,0 +1,11 @@
+{
+  "approved_realms": [
+    {
+      "name": "private-model",
+      "rim": "926132a7bf055decd61c9370991768573b906bc95c309bf708f6a5b39c36db63"
+    }
+  ],
+  "trusted_realm_keys": [
+    "b5973cb68baa9fc55558786b7ec67f69e40df5ba5aa921cd0c27f40587a011ea"
+  ]
+}
