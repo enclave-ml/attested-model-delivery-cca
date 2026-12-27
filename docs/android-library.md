@@ -85,6 +85,6 @@ realm again after a change.
 | Message | Fix |
 | --- | --- |
 | `The realm helper is not running` | Run `tools/start-helper.sh` |
-| `The helper does not serve uid ...` | Restart the helper: a reinstalled app has a new user id |
+| `The helper does not serve uid ...` | Start the helper with this app's package name |
 | `POST /attest returned HTTP 403` | The server rejected the realm, usually because its RIM is not approved. Start it with `DEBUG_ERRORS=1` to see why |
 | `llama.cpp ABI mismatch` in the realm's console | `vm/src/llama.rs` no longer matches the llama.cpp submodule |

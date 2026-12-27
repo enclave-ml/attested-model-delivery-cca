@@ -48,8 +48,6 @@ tools/start-helper.sh
 ```
 
 For another app, add its package name. Ctrl-C stops the helper and the realm.
-After reinstalling the app, start the helper again, because the app has a new
-user id.
 
 ## Reaching the server
 

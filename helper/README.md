@@ -9,7 +9,7 @@ bytes between the app and the realm. Written in Rust.
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `--allow-uid` | | User id of the app it serves. Required |
+| `--app` | | Package name of the app it serves. Required |
 | `--dir` | current folder | Folder with `lkvm`, `Image` and `initramfs.cpio` |
 | `--port` | 5100 | Loopback TCP port |
 | `--cid` | 100 | The realm's vsock address |

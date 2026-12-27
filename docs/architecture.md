@@ -54,7 +54,7 @@ helper is a small root program that does this for one app.
 
 | File | Does |
 | --- | --- |
-| `main.rs` | Options: the app's user id, the realm's folder, port and CPUs |
+| `main.rs` | Options: the app's package name, the realm's folder, port and CPUs |
 | `server.rs` | Accepts connections on loopback TCP and answers requests |
 | `messages.rs` | The request and reply types ([helper-messages.md](helper-messages.md)) |
 | `peer.rs` | Finds the user id of the app on the other end, and refuses others |

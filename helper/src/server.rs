@@ -14,14 +14,14 @@ use crate::{
     vm::VmHost,
 };
 
-/// Serves `allow_uid` and root until the helper is stopped.
-pub fn run(listener: TcpListener, allow_uid: u32, host: Arc<VmHost>) {
+/// Serves the app with package name `app`, and root, until the helper is stopped.
+pub fn run(listener: TcpListener, app: &str, host: Arc<VmHost>) {
     for connection in listener.incoming() {
-        let host = host.clone();
+        let (app, host) = (app.to_string(), host.clone());
         match connection {
             Ok(stream) => {
                 thread::spawn(move || {
-                    if let Err(error) = serve(stream, allow_uid, &host) {
+                    if let Err(error) = serve(stream, &app, &host) {
                         eprintln!("Connection failed: {error}");
                     }
                 });
@@ -32,10 +32,10 @@ pub fn run(listener: TcpListener, allow_uid: u32, host: Arc<VmHost>) {
 }
 
 /// Answers requests on one connection until the app closes it.
-fn serve(mut stream: TcpStream, allow_uid: u32, host: &VmHost) -> io::Result<()> {
+fn serve(mut stream: TcpStream, app: &str, host: &VmHost) -> io::Result<()> {
     stream.set_nodelay(true)?;
     let uid = peer::uid(&stream)?;
-    if uid != allow_uid && uid != 0 {
+    if uid != 0 && peer::app_uid(app) != Some(uid) {
         eprintln!("Refused uid {uid}");
         let message = format!("The helper does not serve uid {uid}");
         return messages::write(&mut stream, &Reply::Error { message });

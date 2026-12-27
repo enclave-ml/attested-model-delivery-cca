@@ -111,8 +111,8 @@ version.
   again.
 - **The app says `The realm helper is not running`.** Run
   `tools/start-helper.sh`.
-- **The app says `The helper does not serve uid ...`.** The app was reinstalled
-  and has a new user id. Restart the helper.
+- **The app says `The helper does not serve uid ...`.** The helper was
+  started for another app. Start it with this app's package name.
 - **The app says `Chain validation failed`.** The phone's clock is behind, so the
   server's certificate is not valid yet. Copy the computer's time to the phone
   with `adb shell date @$(date +%s)`.

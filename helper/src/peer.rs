@@ -6,6 +6,9 @@ use std::{
     net::{IpAddr, Ipv4Addr, SocketAddr, TcpStream},
 };
 
+/// Android's list of installed apps. Only the system can read it.
+const PACKAGES: &str = "/data/system/packages.list";
+
 /// The user id that owns the client's end of `stream`.
 pub fn uid(stream: &TcpStream) -> io::Result<u32> {
     let (client, server) = (stream.peer_addr()?, stream.local_addr()?);
@@ -15,6 +18,20 @@ pub fn uid(stream: &TcpStream) -> io::Result<u32> {
         .filter_map(|table| fs::read_to_string(table).ok())
         .find_map(|table| find(&table, client, server))
         .ok_or_else(|| io::Error::new(io::ErrorKind::NotFound, "unknown client"))
+}
+
+/// The user id of an installed app, or `None`. Android assigns a new one when it reinstalls it.
+pub fn app_uid(package: &str) -> Option<u32> {
+    find_app(&fs::read_to_string(PACKAGES).ok()?, package)
+}
+
+/// Each line starts with a package name and its user id.
+fn find_app(packages: &str, package: &str) -> Option<u32> {
+    packages.lines().find_map(|line| {
+        let mut fields = line.split(' ');
+        let found = fields.next()? == package;
+        found.then(|| fields.next()?.parse().ok()).flatten()
+    })
 }
 
 /// The owner of the socket from `local` to `remote` in a /proc/net/tcp or tcp6 table.
@@ -53,6 +70,14 @@ mod tests {
         let _client = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
         let (stream, _) = listener.accept().unwrap();
         assert_eq!(uid(&stream).unwrap(), unsafe { libc::getuid() });
+    }
+
+    #[test]
+    fn finds_an_app() {
+        let packages = "org.example.app2 10124 0 /data/user/0/org.example.app2\n\
+                        org.example.app 10123 1 /data/user/0/org.example.app\n";
+        assert_eq!(find_app(packages, "org.example.app"), Some(10123));
+        assert_eq!(find_app(packages, "org.example"), None);
     }
 
     #[test]

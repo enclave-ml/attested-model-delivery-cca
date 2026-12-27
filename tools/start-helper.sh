@@ -11,10 +11,5 @@ dir=/data/local/tmp/realm
 
 adb root >/dev/null
 adb wait-for-device
-uid="$(adb shell pm list packages -U "$package" | tr -d '\r' \
-    | sed -n "s/^package:${package//./\\.} uid:\([0-9]*\).*/\1/p")"
-[[ -n "$uid" ]] || { echo "$package is not installed on the phone" >&2; exit 1; }
-
-echo "Serving $package (uid $uid)"
 # -t gives the helper a terminal, so that Ctrl-C or unplugging the phone ends it.
-exec adb shell -t "$dir/realm-helper" --dir "$dir" --allow-uid "$uid" --host-cpus 4-7
+exec adb shell -t "$dir/realm-helper" --app "$package" --dir "$dir" --host-cpus 4-7
