@@ -21,7 +21,7 @@ In your app module:
 
 ```kotlin
 android {
-    defaultConfig { minSdk = 35; ndk { abiFilters += "arm64-v8a" } }
+    defaultConfig { minSdk = 35 }
 }
 dependencies { implementation(project(":realm")) }
 ```
@@ -63,7 +63,7 @@ model, or returns `null`.
 | `generate(prompt, maxTokens, sampling)` | The answer, as a `Flow<String>` |
 | `stop()` | Stops the realm, which discards its model. The encrypted download stays |
 | `reset()` | Stops the realm and deletes the download |
-| `close()` | Releases the library without waiting |
+| `close()` | Stops the realm without waiting |
 | `status` | A `StateFlow` for your UI: starting, downloading, attesting, delivering, ready, failed |
 
 Calls run one at a time. Errors are thrown, and also shown in `status`.
@@ -75,7 +75,6 @@ Calls run one at a time. Errors are thrown, and also shown in `status`.
 | `helperPort` | 5100 | The helper's TCP port |
 | `memoryBytes` | 3 GiB | Realm memory. Holds the model twice while loading |
 | `cpus` | 4 | Realm CPUs |
-| `console` | `false` | Sends the realm's console to `log` |
 | `log` | logcat | Where progress goes |
 
 `memoryBytes` and `cpus` are part of the RIM, so the server has to approve the

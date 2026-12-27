@@ -58,7 +58,7 @@ helper is a small root program that does this for one app.
 | `server.rs` | Accepts connections on loopback TCP and answers requests |
 | `messages.rs` | The request and reply types ([helper-messages.md](helper-messages.md)) |
 | `peer.rs` | Finds the user id of the app on the other end, and refuses others |
-| `vm.rs` | Starts and stops kvmtool, and keeps the realm's console output |
+| `vm.rs` | Starts and stops kvmtool |
 | `relay.rs` | Copies bytes between the app's connection and the realm's vsock |
 
 Like the app, the helper is outside the realm and is not trusted: it carries
@@ -70,7 +70,7 @@ the encrypted model and the sealed key.
 | --- | --- |
 | `PrivateModel.kt` | The public API. Runs one operation at a time on a background thread and reports `status` |
 | `PrivateModelConfig.kt` | Settings |
-| `RealmHost.kt` | Starts and stops the realm through the helper, and waits until the payload answers |
+| `RealmHost.kt` | Starts and stops the realm through the helper, waits until the payload answers, and notices if the realm stops |
 | `HelperClient.kt` | One connection to the helper, one method per request |
 | `PayloadClient.kt` | One connection to the payload, one method per request |
 | `MessageConnection.kt` | The message framing that both clients use |

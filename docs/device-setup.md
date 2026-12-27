@@ -71,8 +71,8 @@ For a server on the local network, use its address in three places:
 adb logcat -s PrivateModel
 ```
 
-The realm's console appears in the app's Log tab when the app is built with
-`-PrealmConsole=true`.
+This is also what the app's Log tab shows. The realm's console appears in the
+terminal that runs `tools/start-helper.sh`.
 
 ## Starting a realm by hand
 

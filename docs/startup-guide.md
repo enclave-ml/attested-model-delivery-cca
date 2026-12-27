@@ -71,7 +71,7 @@ pip install -r server/cca-attestation/requirements.txt
    adb reverse tcp:8443 tcp:8443
    ```
 
-6. On the phone, open **Private model** and tap **Start**. The server refuses a
+6. On the phone, open **Private model (realm)** and tap **Start**. The server refuses a
    realm it does not know, and the realm keeps running. Approve it:
 
    ```bash
@@ -113,6 +113,9 @@ version.
   `tools/start-helper.sh`.
 - **The app says `The helper does not serve uid ...`.** The app was reinstalled
   and has a new user id. Restart the helper.
+- **The app says `Chain validation failed`.** The phone's clock is behind, so the
+  server's certificate is not valid yet. Copy the computer's time to the phone
+  with `adb shell date @$(date +%s)`.
 - **The payload refuses `provision`.** The realm's `/owner.pub` is not the pair
   of `ca/out/model_signing.key`. Build the initramfs again.
 - **`build.sh` says there is no image.** Build it as in [Set up once](#set-up-once).

@@ -89,7 +89,6 @@ The APK is in `demo/app/build/outputs/apk/debug/`. Install it with
 | --- | --- |
 | `-PserverUrl=https://...` | Another delivery server |
 | `-PserverCaFile=...` | Another CA for its certificate |
-| `-PrealmConsole=true` | Shows the realm's console in the Log tab |
 
 ## Good to know
 

@@ -26,6 +26,7 @@ CCA hardware.
 | [`helper/`](helper) | The phone's root helper, which starts the realm for the app |
 | [`android/`](android) | `PrivateModel`, the Android library |
 | [`demo/`](demo) | A chat app on the library |
+| [`builder/`](builder) | The Docker image that builds the app |
 | [`tools/`](tools) | Scripts to set up and check the phone, and a test client for the realm |
 
 ## Docs

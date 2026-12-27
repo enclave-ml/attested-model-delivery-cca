@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Permissions the library needs; they are merged into the app's manifest. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Downloads the encrypted model, relays the attestation, and reaches the helper on this phone. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>
