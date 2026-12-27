@@ -17,7 +17,7 @@ helper:
 | Command | Does |
 | --- | --- |
 | `realm.py ready` | Checks that the payload answers |
-| `realm.py attest FILE` | Saves evidence from the realm, to [approve it](../docs/policy.md) |
+| `realm.py attest FILE` | Saves evidence from the realm |
 | `realm.py deliver` | Delivers the server's model to the realm, if the server accepts its evidence |
 | `realm.py chat PROMPT` | Asks the model one question |
 

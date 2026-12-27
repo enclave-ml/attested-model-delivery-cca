@@ -72,12 +72,12 @@ pip install -r server/cca-attestation/requirements.txt
    ```
 
 6. On the phone, open **Private model (realm)** and tap **Start**. The server refuses a
-   realm it does not know, and the realm keeps running. Approve it:
+   realm it does not know, and logs its measurement, the RIM. Copy it from the
+   log and approve it:
 
    ```bash
-   adb forward tcp:15000 vsock:100:5555
-   tools/realm.py attest evidence.json
-   PYTHONPATH=server/cca-attestation python3 -m cca_attestation add-realm server/config/policy.json evidence.json --replace
+   docker compose -f server/compose.yaml logs server | grep RIM | tail -1
+   PYTHONPATH=server/cca-attestation python3 -m cca_attestation add-realm server/config/policy.json --rim <RIM> --replace
    docker compose -f server/compose.yaml restart server
    ```
 
@@ -106,9 +106,8 @@ version.
 
 ## If something fails
 
-- **The server rejects the phone.** Add `DEBUG_ERRORS=1` before the `docker
-  compose` command to see which check failed. Every rebuilt realm needs step 6
-  again.
+- **The server rejects the phone.** `docker compose -f server/compose.yaml
+  logs server` says which check failed. Every rebuilt realm needs step 6 again.
 - **The app says `The realm helper is not running`.** Run
   `tools/start-helper.sh`.
 - **The app says `The helper does not serve uid ...`.** The helper was

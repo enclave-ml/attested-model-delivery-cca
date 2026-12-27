@@ -3,19 +3,22 @@
 The server gives the model only to realms listed in
 [`server/config/policy.json`](../server/config/policy.json), each by its
 initial measurement (RIM). Every change to the realm gives another RIM, so
-approve every realm you build. Start it from the app or
-[by hand](device-setup.md#starting-a-realm-by-hand), and from the repository
-root:
+approve every realm you build.
+
+Tap **Start** in the app. The server refuses the realm and logs its RIM. From
+the repository root, copy it from the log and approve it:
 
 ```bash
-adb forward tcp:15000 vsock:100:5555
-tools/realm.py attest evidence.json
-PYTHONPATH=server/cca-attestation python3 -m cca_attestation add-realm server/config/policy.json evidence.json --replace
+docker compose -f server/compose.yaml logs server | grep RIM | tail -1
+PYTHONPATH=server/cca-attestation python3 -m cca_attestation add-realm server/config/policy.json --rim <RIM> --replace
+docker compose -f server/compose.yaml restart server
 ```
 
-Then restart the server. `--replace` drops older realms of the same name.
+`--replace` drops older realms of the same name.
 
-The command takes the RIM from the evidence, without verifying it.
+The server logs a RIM only after checking the token's signature and nonce. It
+cannot tell whether the realm is the one you built, so approve only a realm
+that you started yourself.
 
 ## What needs approving again
 

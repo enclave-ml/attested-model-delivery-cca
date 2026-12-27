@@ -56,7 +56,7 @@ def test_evidence_for_another_nonce(client):
 
 def test_failed_check_is_generic_unless_debugging(make_client):
     for debug, detail in [(False, "attestation failed"),
-                          (True, "attestation failed: RIM does not match an approved realm")]:
+                          (True, "attestation failed: RIM does not match an approved realm: " + "22" * 32)]:
         client = make_client(debug_errors=debug)
         session_id, nonce = open_session(client)
         response = client.post("/attest", json=Tee(nonce, realm=OTHER_REALM).request(session_id))
