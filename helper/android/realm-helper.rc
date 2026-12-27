@@ -1,0 +1,10 @@
+# Starts the realm helper once Android has booted. The su domain exists only on debug builds
+# of Android; a production build needs an SELinux domain for the helper.
+service realm-helper /system/bin/logwrapper /system_ext/bin/realm-helper --app io.github.enclaveml.realmapp --dir /data/local/tmp/realm --host-cpus 4-7
+    user root
+    group root
+    seclabel u:r:su:s0
+    disabled
+
+on property:sys.boot_completed=1
+    start realm-helper

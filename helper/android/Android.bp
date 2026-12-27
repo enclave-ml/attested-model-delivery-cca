@@ -1,0 +1,11 @@
+cc_prebuilt_binary {
+    name: "realm-helper",
+    srcs: ["realm-helper"],
+    init_rc: ["realm-helper.rc"],
+    system_ext_specific: true,
+    static_executable: true,
+    check_elf_files: false,
+    strip: {
+        none: true,
+    },
+}
