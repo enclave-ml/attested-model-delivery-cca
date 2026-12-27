@@ -5,6 +5,7 @@
 | `push-realm.sh LKVM IMAGE INITRAMFS` | Copies the realm's files and the helper to the phone |
 | `start-helper.sh [PACKAGE]` | Starts the helper for the app, until Ctrl-C |
 | `device-check.sh [PACKAGE]` | Checks over adb that a phone can run the app, and says how to fix what is missing |
+| `calculate-rim.py IMAGE INITRAMFS` | Calculates the realm's RIM, to [approve it](../docs/policy.md) |
 | `realm.py` | Talks to a running realm from the computer. Needs `cbor2` |
 
 See [device setup](../docs/device-setup.md).

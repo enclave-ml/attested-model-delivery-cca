@@ -15,7 +15,9 @@ From the repository root:
    ./ca/generate.sh
    ```
 
-2. Put the model in `models/` and start it, naming the model. The first start
+2. Approve your realm by its RIM ([how to](../docs/policy.md)).
+
+3. Put the model in `models/` and start it, naming the model. The first start
    encrypts it into `model-package/`:
 
    ```bash
@@ -25,9 +27,6 @@ From the repository root:
    To serve another model, delete `model-package/` and start again with a new
    `MODEL_VERSION` (default 1). The server will not start while
    `model-package/` holds a different model or version.
-
-3. Approve your realm. The server refuses it the first time and logs its RIM
-   ([how to approve it](../docs/policy.md)).
 
 It listens on `127.0.0.1:8443`. Set `SERVER_IP` to change the address. Set
 `DEBUG_ERRORS=1` to see why a realm is rejected.

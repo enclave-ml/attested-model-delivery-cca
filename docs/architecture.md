@@ -110,6 +110,7 @@ package models and release keys. Both pass the same test vectors in
 | `tools/push-realm.sh` | Copies the realm's files and the helper to the phone |
 | `tools/start-helper.sh` | Starts the helper for one app |
 | `tools/device-check.sh` | Checks a phone over adb ([device-setup.md](device-setup.md)) |
+| `tools/calculate-rim.py` | Calculates the realm's RIM from its files ([policy.md](policy.md)) |
 | `tools/realm.py` | Test client: talks to the realm from the computer, without the app |
 | `ca/generate.sh` | Test CA, server certificate and owner key |
 | `python -m cca_attestation add-realm` | Approves a realm in the server's policy ([policy.md](policy.md)) |

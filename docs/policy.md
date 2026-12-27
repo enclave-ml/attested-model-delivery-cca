@@ -5,20 +5,43 @@ The server gives the model only to realms listed in
 initial measurement (RIM). Every change to the realm gives another RIM, so
 approve every realm you build.
 
-Tap **Start** in the app. The server refuses the realm and logs its RIM. From
-the repository root, copy it from the log and approve it:
+Calculate the RIM from the files you built, and put it in place of `RIM` in the
+second command. From the repository root:
+
+```bash
+tools/calculate-rim.py /path/to/Image /path/to/initramfs.cpio
+PYTHONPATH=server/cca-attestation python3 -m cca_attestation add-realm server/config/policy.json --replace --rim RIM
+```
+
+If the server is running, restart it:
+`docker compose -f server/compose.yaml restart server`. `--replace` drops older
+realms of the same name.
+
+## How the RIM is calculated
+
+`tools/calculate-rim.py` repeats what the RMM hashes while kvmtool creates the
+realm: the realm's settings, its RAM, the kernel, the initramfs, the device
+tree and the first CPU. The result does not depend on the phone's word, so the
+server accepts only the realm you built.
+
+kvmtool writes the device tree when it starts the realm. A copy is in
+`vm/realm.dtb`, and the tool updates the initramfs's address in it. After
+changing kvmtool, the memory size, the number of CPUs or the kernel's command
+line, save a new copy: [start the realm by hand](device-setup.md#starting-a-realm-by-hand)
+with `--dump-dtb realm.dtb` added, and copy the file from the phone to `vm/`.
+
+The tool is for the Pixel 6. Another phone may have other numbers of
+breakpoints and watchpoints, which are constants at the top of the tool.
+
+## When the server refuses the realm
+
+The server logs the RIM of a realm that is not approved:
 
 ```bash
 docker compose -f server/compose.yaml logs server | grep RIM | tail -1
-PYTHONPATH=server/cca-attestation python3 -m cca_attestation add-realm server/config/policy.json --rim <RIM> --replace
-docker compose -f server/compose.yaml restart server
 ```
 
-`--replace` drops older realms of the same name.
-
-The server logs a RIM only after checking the token's signature and nonce. It
-cannot tell whether the realm is the one you built, so approve only a realm
-that you started yourself.
+If it is not the one you calculated, the phone runs other files or settings.
 
 ## What needs approving again
 

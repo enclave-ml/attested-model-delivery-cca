@@ -57,13 +57,21 @@ pip install -r server/cca-attestation/requirements.txt
    tools/device-check.sh
    ```
 
-4. Start the helper, and leave it running in its own terminal:
+4. Approve the realm. The first command calculates its measurement, the RIM.
+   Put it in place of `RIM` in the second one:
+
+   ```bash
+   tools/calculate-rim.py /path/to/Image /path/to/initramfs.cpio
+   PYTHONPATH=server/cca-attestation python3 -m cca_attestation add-realm server/config/policy.json --replace --rim RIM
+   ```
+
+5. Start the helper, and leave it running in its own terminal:
 
    ```bash
    tools/start-helper.sh
    ```
 
-5. Put the model in `models/`, then start the server and let the phone reach
+6. Put the model in `models/`, then start the server and let the phone reach
    it over USB. The first start encrypts the model:
 
    ```bash
@@ -71,18 +79,8 @@ pip install -r server/cca-attestation/requirements.txt
    adb reverse tcp:8443 tcp:8443
    ```
 
-6. On the phone, open **Private model (realm)** and tap **Start**. The server refuses a
-   realm it does not know, and logs its measurement, the RIM. Copy it from the
-   log and approve it:
-
-   ```bash
-   docker compose -f server/compose.yaml logs server | grep RIM | tail -1
-   PYTHONPATH=server/cca-attestation python3 -m cca_attestation add-realm server/config/policy.json --rim <RIM> --replace
-   docker compose -f server/compose.yaml restart server
-   ```
-
-7. Tap **Start** again. The Log tab shows the delivery; then ask something in
-   the Chat tab.
+7. On the phone, open **Private model (realm)** and tap **Start**. The Log tab
+   shows the delivery; then ask something in the Chat tab.
 
 8. Tap **Stop**, then **Start** again. The realm attests again and receives the
    encrypted model that the app keeps, without another download.
@@ -107,7 +105,8 @@ version.
 ## If something fails
 
 - **The server rejects the phone.** `docker compose -f server/compose.yaml
-  logs server` says which check failed. Every rebuilt realm needs step 6 again.
+  logs server` says which check failed. Every rebuilt realm needs step 4 again, and
+  then a restart of the server.
 - **The app says `The realm helper is not running`.** Run
   `tools/start-helper.sh`.
 - **The app says `The helper does not serve uid ...`.** The helper was
