@@ -5,6 +5,7 @@ bytes between the app and the realm. Written in Rust.
 
 - [How it works](../docs/architecture.md)
 - [Building it](../docs/building.md#helper)
+- [Starting it at boot](../docs/system-service.md)
 - [Messages between the app and the helper](../docs/helper-messages.md)
 
 | Option | Default | Meaning |

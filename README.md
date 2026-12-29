@@ -33,7 +33,7 @@ CCA hardware.
 
 - [Using the library](docs/android-library.md), [tests](docs/testing.md)
 - [How it works](docs/architecture.md), [protocol](docs/protocol.md), [security](docs/security.md)
-- [Device setup](docs/device-setup.md), [building](docs/building.md), [approving realms](docs/policy.md)
+- [Device setup](docs/device-setup.md), [helper as a system service](docs/system-service.md), [building](docs/building.md), [approving realms](docs/policy.md)
 - [Server API](docs/server-api.md), [app to realm messages](docs/vm-messages.md), [app to helper messages](docs/helper-messages.md)
 
 Apache-2.0

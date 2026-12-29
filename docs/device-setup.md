@@ -49,6 +49,9 @@ tools/start-helper.sh
 
 For another app, add its package name. Ctrl-C stops the helper and the realm.
 
+It can also start by itself when the phone boots, as a
+[system service](system-service.md).
+
 ## Reaching the server
 
 By default everything is set up for USB: the certificate, the app and the
